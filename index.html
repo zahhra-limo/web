@@ -35,7 +35,6 @@
             overflow-x: hidden;
         }
 
-        /* Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--black); }
         ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
@@ -64,7 +63,11 @@
 
         .loader-logo {
             width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
             animation: pulse 1.5s infinite;
+            border: 3px solid var(--gold);
         }
 
         .loader-bar {
@@ -96,7 +99,7 @@
             50% { transform: scale(1.05); opacity: 0.8; }
         }
 
-        /* Particles Background */
+        /* Particles */
         .particles {
             position: fixed;
             top: 0; left: 0;
@@ -122,6 +125,21 @@
             100% { opacity: 0; transform: translateY(-10vh) scale(1); }
         }
 
+        /* Logo Circle Style */
+        .logo-circle {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+            transition: all 0.4s;
+        }
+
+        .navbar.scrolled .logo-circle {
+            width: 42px;
+            height: 42px;
+        }
+
         /* Navbar */
         .navbar {
             position: fixed;
@@ -143,13 +161,18 @@
             box-shadow: 0 2px 30px rgba(212, 175, 55, 0.1);
         }
 
-        .nav-logo img {
-            height: 60px;
-            transition: height 0.4s;
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--white);
         }
 
-        .navbar.scrolled .nav-logo img {
-            height: 45px;
+        .nav-logo-text {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--gold);
         }
 
         .nav-links {
@@ -212,7 +235,7 @@
             border: none;
         }
 
-        /* Hero Section */
+        /* Hero */
         .hero {
             position: relative;
             height: 100vh;
@@ -227,9 +250,9 @@
             position: absolute;
             top: 0; left: 0;
             width: 100%; height: 100%;
-            background: linear-gradient(135deg, 
-                rgba(0,0,0,0.85) 0%, 
-                rgba(0,0,0,0.6) 50%, 
+            background: linear-gradient(135deg,
+                rgba(0,0,0,0.85) 0%,
+                rgba(0,0,0,0.6) 50%,
                 rgba(0,0,0,0.85) 100%),
                 url('https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=1920&q=80') center/cover;
             transform: scale(1.1);
@@ -245,9 +268,9 @@
             position: absolute;
             top: 0; left: 0;
             width: 100%; height: 100%;
-            background: linear-gradient(to bottom, 
-                rgba(0,0,0,0.3) 0%, 
-                rgba(0,0,0,0.1) 40%, 
+            background: linear-gradient(to bottom,
+                rgba(0,0,0,0.3) 0%,
+                rgba(0,0,0,0.1) 40%,
                 rgba(0,0,0,0.8) 100%);
         }
 
@@ -257,6 +280,23 @@
             text-align: center;
             max-width: 900px;
             padding: 0 20px;
+        }
+
+        .hero-logo {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+            margin-bottom: 25px;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+            opacity: 0;
+            transform: translateY(30px) scale(0.8);
+            animation: fadeUpScale 1s 0.3s forwards;
+        }
+
+        @keyframes fadeUpScale {
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .hero-badge {
@@ -350,9 +390,7 @@
             transition: 0.6s;
         }
 
-        .btn-primary:hover::before {
-            left: 100%;
-        }
+        .btn-primary:hover::before { left: 100%; }
 
         .btn-primary:hover {
             transform: translateY(-3px);
@@ -397,9 +435,7 @@
             animation: fadeUp 1s 1.3s forwards;
         }
 
-        .stat-item {
-            text-align: center;
-        }
+        .stat-item { text-align: center; }
 
         .stat-number {
             font-size: 2.5rem;
@@ -422,10 +458,7 @@
             animation: bounce 2s infinite;
         }
 
-        .scroll-indicator a {
-            color: var(--gold);
-            font-size: 24px;
-        }
+        .scroll-indicator a { color: var(--gold); font-size: 24px; }
 
         @keyframes bounce {
             0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
@@ -433,7 +466,7 @@
             60% { transform: translateX(-50%) translateY(-7px); }
         }
 
-        /* Section Styles */
+        /* Section */
         .section {
             padding: 100px 0;
             position: relative;
@@ -486,9 +519,7 @@
         }
 
         /* Services */
-        .services-section {
-            background: var(--darker);
-        }
+        .services-section { background: var(--darker); }
 
         .services-grid {
             display: grid;
@@ -525,9 +556,7 @@
             transition: opacity 0.5s;
         }
 
-        .service-card:hover::before {
-            opacity: 1;
-        }
+        .service-card:hover::before { opacity: 1; }
 
         .service-card:hover {
             transform: translateY(-10px);
@@ -568,98 +597,112 @@
             line-height: 1.8;
         }
 
-        /* Fleet Section */
-        .fleet-section {
-            background: var(--black);
+        /* Fleet Section - Text Only */
+        .fleet-section { background: var(--black); }
+
+        .fleet-text-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
         }
 
-        .fleet-grid {
+        .fleet-main-text {
+            font-size: 1.3rem;
+            color: var(--gray);
+            line-height: 2;
+            margin-bottom: 50px;
+            background: linear-gradient(145deg, #1e1e1e, #151515);
+            border: 1px solid #2a2a2a;
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fleet-main-text::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .fleet-main-text .highlight {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .fleet-features-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
+            gap: 25px;
         }
 
-        .fleet-card {
-            position: relative;
-            border-radius: 20px;
-            overflow: hidden;
-            height: 400px;
+        .fleet-feature-card {
+            background: linear-gradient(145deg, #1e1e1e, #151515);
+            border: 1px solid #2a2a2a;
+            border-radius: 18px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: all 0.5s ease;
             cursor: pointer;
             opacity: 0;
-            transform: scale(0.9);
-            transition: all 0.5s;
+            transform: translateY(40px);
         }
 
-        .fleet-card.visible {
+        .fleet-feature-card.visible {
             opacity: 1;
-            transform: scale(1);
-        }
-
-        .fleet-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.8s;
-        }
-
-        .fleet-card:hover img {
-            transform: scale(1.1);
-        }
-
-        .fleet-overlay {
-            position: absolute;
-            bottom: 0; left: 0;
-            width: 100%;
-            padding: 30px;
-            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
-            transform: translateY(30px);
-            transition: transform 0.5s;
-        }
-
-        .fleet-card:hover .fleet-overlay {
             transform: translateY(0);
         }
 
-        .fleet-overlay h3 {
-            font-size: 1.3rem;
-            font-weight: 700;
-            margin-bottom: 5px;
+        .fleet-feature-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
         }
 
-        .fleet-overlay p {
-            color: var(--gold);
-            font-size: 0.9rem;
-        }
-
-        .fleet-overlay .fleet-features {
-            display: flex;
-            gap: 15px;
-            margin-top: 10px;
-            opacity: 0;
-            transition: opacity 0.5s 0.2s;
-        }
-
-        .fleet-card:hover .fleet-features {
-            opacity: 1;
-        }
-
-        .fleet-features span {
-            font-size: 12px;
-            color: var(--gray);
+        .fleet-feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.05));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 50%;
             display: flex;
             align-items: center;
-            gap: 5px;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            color: var(--gold);
+            transition: all 0.4s;
         }
 
-        .fleet-features i {
-            color: var(--gold);
-            font-size: 10px;
+        .fleet-feature-card:hover .fleet-feature-icon {
+            background: linear-gradient(135deg, var(--gold), #b8962e);
+            color: var(--black);
+            transform: scale(1.1);
         }
+
+        .fleet-feature-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .fleet-feature-card p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .fleet-feature-card:nth-child(1) { transition-delay: 0.1s; }
+        .fleet-feature-card:nth-child(2) { transition-delay: 0.2s; }
+        .fleet-feature-card:nth-child(3) { transition-delay: 0.3s; }
+        .fleet-feature-card:nth-child(4) { transition-delay: 0.4s; }
+        .fleet-feature-card:nth-child(5) { transition-delay: 0.5s; }
+        .fleet-feature-card:nth-child(6) { transition-delay: 0.6s; }
 
         /* Why Us */
-        .why-section {
-            background: var(--darker);
-        }
+        .why-section { background: var(--darker); }
 
         .why-grid {
             display: grid;
@@ -682,9 +725,7 @@
             transform: translateY(0);
         }
 
-        .why-card:hover {
-            background: rgba(212, 175, 55, 0.05);
-        }
+        .why-card:hover { background: rgba(212, 175, 55, 0.05); }
 
         .why-number {
             font-size: 4rem;
@@ -723,7 +764,7 @@
             line-height: 1.7;
         }
 
-        /* Counter Section */
+        /* Counter */
         .counter-section {
             background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(0,0,0,0.9)),
                         url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1920&q=80') center/cover fixed;
@@ -761,9 +802,7 @@
         }
 
         /* Testimonials */
-        .testimonials-section {
-            background: var(--black);
-        }
+        .testimonials-section { background: var(--black); }
 
         .testimonials-slider {
             position: relative;
@@ -779,6 +818,7 @@
             padding: 50px 40px;
             text-align: center;
             position: relative;
+            transition: all 0.5s ease;
         }
 
         .testimonial-quote {
@@ -819,15 +859,8 @@
             font-weight: 800;
         }
 
-        .testimonial-info h4 {
-            font-weight: 700;
-            font-size: 1rem;
-        }
-
-        .testimonial-info p {
-            color: var(--gold);
-            font-size: 0.85rem;
-        }
+        .testimonial-info h4 { font-weight: 700; font-size: 1rem; }
+        .testimonial-info p { color: var(--gold); font-size: 0.85rem; }
 
         .testimonial-stars {
             color: var(--gold);
@@ -861,7 +894,7 @@
             border-radius: 10px;
         }
 
-        /* Booking Form */
+        /* Booking */
         .booking-section {
             background: var(--darker);
             position: relative;
@@ -892,9 +925,7 @@
             line-height: 1.4;
         }
 
-        .booking-info h2 span {
-            color: var(--gold);
-        }
+        .booking-info h2 span { color: var(--gold); }
 
         .booking-info > p {
             color: var(--gray);
@@ -925,6 +956,7 @@
             justify-content: center;
             color: var(--gold);
             font-size: 14px;
+            flex-shrink: 0;
         }
 
         .booking-contact-cards {
@@ -955,6 +987,7 @@
         .contact-mini-card i {
             font-size: 20px;
             color: var(--gold);
+            flex-shrink: 0;
         }
 
         .contact-mini-card span {
@@ -964,7 +997,7 @@
 
         .contact-mini-card strong {
             display: block;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
         }
 
         .booking-form-wrapper {
@@ -1001,9 +1034,7 @@
             gap: 10px;
         }
 
-        .form-title i {
-            color: var(--gold);
-        }
+        .form-title i { color: var(--gold); }
 
         .form-group {
             margin-bottom: 20px;
@@ -1049,9 +1080,7 @@
             background: rgba(212, 175, 55, 0.03);
         }
 
-        .form-control::placeholder {
-            color: #555;
-        }
+        .form-control::placeholder { color: #555; }
 
         select.form-control {
             cursor: pointer;
@@ -1101,9 +1130,7 @@
             transition: 0.6s;
         }
 
-        .submit-btn:hover::before {
-            left: 100%;
-        }
+        .submit-btn:hover::before { left: 100%; }
 
         .submit-btn:hover {
             transform: translateY(-3px);
@@ -1121,9 +1148,7 @@
             gap: 8px;
         }
 
-        .whatsapp-note i {
-            color: #25d366;
-        }
+        .whatsapp-note i { color: #25d366; }
 
         /* Footer */
         .footer {
@@ -1133,9 +1158,7 @@
             z-index: 1;
         }
 
-        .footer-main {
-            padding: 80px 0 40px;
-        }
+        .footer-main { padding: 80px 0 40px; }
 
         .footer-grid {
             display: grid;
@@ -1143,8 +1166,12 @@
             gap: 50px;
         }
 
-        .footer-about img {
+        .footer-about-logo {
+            width: 70px;
             height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
             margin-bottom: 20px;
         }
 
@@ -1199,13 +1226,9 @@
             background: var(--gold);
         }
 
-        .footer-links {
-            list-style: none;
-        }
+        .footer-links { list-style: none; }
 
-        .footer-links li {
-            margin-bottom: 12px;
-        }
+        .footer-links li { margin-bottom: 12px; }
 
         .footer-links a {
             color: var(--gray);
@@ -1260,9 +1283,7 @@
             transition: color 0.3s;
         }
 
-        .footer-contact-item a:hover {
-            color: var(--gold);
-        }
+        .footer-contact-item a:hover { color: var(--gold); }
 
         .footer-bottom {
             border-top: 1px solid #1a1a1a;
@@ -1272,11 +1293,9 @@
             font-size: 0.9rem;
         }
 
-        .footer-bottom span {
-            color: var(--gold);
-        }
+        .footer-bottom span { color: var(--gold); }
 
-        /* WhatsApp Float */
+        /* Float Buttons */
         .whatsapp-float {
             position: fixed;
             bottom: 30px;
@@ -1297,9 +1316,7 @@
             transition: transform 0.3s;
         }
 
-        .whatsapp-float:hover {
-            transform: scale(1.1);
-        }
+        .whatsapp-float:hover { transform: scale(1.1); }
 
         @keyframes whatsappPulse {
             0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
@@ -1307,7 +1324,6 @@
             100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
         }
 
-        /* Phone Float */
         .phone-float {
             position: fixed;
             bottom: 100px;
@@ -1327,11 +1343,8 @@
             transition: transform 0.3s;
         }
 
-        .phone-float:hover {
-            transform: scale(1.1);
-        }
+        .phone-float:hover { transform: scale(1.1); }
 
-        /* Back to Top */
         .back-to-top {
             position: fixed;
             bottom: 30px;
@@ -1354,14 +1367,8 @@
             box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
         }
 
-        .back-to-top.visible {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .back-to-top:hover {
-            transform: translateY(-5px);
-        }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { transform: translateY(-5px); }
 
         /* Mobile Menu */
         .mobile-menu {
@@ -1378,9 +1385,7 @@
             overflow-y: auto;
         }
 
-        .mobile-menu.active {
-            right: 0;
-        }
+        .mobile-menu.active { right: 0; }
 
         .mobile-menu-overlay {
             position: fixed;
@@ -1393,10 +1398,7 @@
             transition: all 0.5s;
         }
 
-        .mobile-menu-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
+        .mobile-menu-overlay.active { opacity: 1; visibility: visible; }
 
         .mobile-menu-header {
             display: flex;
@@ -1405,8 +1407,12 @@
             margin-bottom: 40px;
         }
 
-        .mobile-menu-header img {
+        .mobile-menu-logo {
+            width: 50px;
             height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
         }
 
         .mobile-menu-close {
@@ -1422,9 +1428,7 @@
             gap: 0;
         }
 
-        .mobile-menu .nav-links li {
-            border-bottom: 1px solid #2a2a2a;
-        }
+        .mobile-menu .nav-links li { border-bottom: 1px solid #2a2a2a; }
 
         .mobile-menu .nav-links a {
             display: block;
@@ -1434,10 +1438,42 @@
 
         .mobile-menu .nav-links a::after { display: none; }
 
+        /* Glow */
+        .glow { animation: glow 3s infinite alternate; }
+
+        @keyframes glow {
+            0% { text-shadow: 0 0 10px rgba(212, 175, 55, 0.3); }
+            100% { text-shadow: 0 0 20px rgba(212, 175, 55, 0.6), 0 0 40px rgba(212, 175, 55, 0.2); }
+        }
+
+        /* Card delays */
+        .service-card:nth-child(1) { transition-delay: 0.1s; }
+        .service-card:nth-child(2) { transition-delay: 0.2s; }
+        .service-card:nth-child(3) { transition-delay: 0.3s; }
+        .service-card:nth-child(4) { transition-delay: 0.4s; }
+        .service-card:nth-child(5) { transition-delay: 0.5s; }
+        .service-card:nth-child(6) { transition-delay: 0.6s; }
+
+        .why-card:nth-child(1) { transition-delay: 0.1s; }
+        .why-card:nth-child(2) { transition-delay: 0.2s; }
+        .why-card:nth-child(3) { transition-delay: 0.3s; }
+        .why-card:nth-child(4) { transition-delay: 0.4s; }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         /* Responsive */
         @media (max-width: 1024px) {
             .services-grid { grid-template-columns: repeat(2, 1fr); }
-            .fleet-grid { grid-template-columns: repeat(2, 1fr); }
+            .fleet-features-grid { grid-template-columns: repeat(2, 1fr); }
             .why-grid { grid-template-columns: repeat(2, 1fr); }
             .counter-grid { grid-template-columns: repeat(2, 1fr); }
             .footer-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1448,17 +1484,19 @@
             .navbar { padding: 15px 20px; }
             .nav-links { display: none; }
             .menu-toggle { display: block; }
+            .nav-logo-text { display: none; }
 
             .hero h1 { font-size: 2.5rem; }
             .hero p { font-size: 1rem; }
             .hero-stats { gap: 30px; flex-wrap: wrap; }
             .stat-number { font-size: 2rem; }
+            .hero-logo { width: 100px; height: 100px; }
 
             .section { padding: 70px 0; }
             .section-title { font-size: 2rem; }
 
             .services-grid { grid-template-columns: 1fr; }
-            .fleet-grid { grid-template-columns: 1fr; }
+            .fleet-features-grid { grid-template-columns: 1fr; }
             .why-grid { grid-template-columns: 1fr; }
             .counter-grid { grid-template-columns: repeat(2, 1fr); }
             .counter-value { font-size: 2rem; }
@@ -1473,46 +1511,9 @@
             .whatsapp-float, .phone-float { width: 50px; height: 50px; font-size: 24px; left: 20px; }
             .phone-float { bottom: 80px; }
             .back-to-top { width: 42px; height: 42px; right: 20px; }
+
+            .fleet-main-text { padding: 25px; font-size: 1.1rem; }
         }
-
-        /* Animations */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: all 0.8s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Glow effect */
-        .glow {
-            animation: glow 3s infinite alternate;
-        }
-
-        @keyframes glow {
-            0% { text-shadow: 0 0 10px rgba(212, 175, 55, 0.3); }
-            100% { text-shadow: 0 0 20px rgba(212, 175, 55, 0.6), 0 0 40px rgba(212, 175, 55, 0.2); }
-        }
-
-        /* Smooth transition for service card delays */
-        .service-card:nth-child(1) { transition-delay: 0.1s; }
-        .service-card:nth-child(2) { transition-delay: 0.2s; }
-        .service-card:nth-child(3) { transition-delay: 0.3s; }
-        .service-card:nth-child(4) { transition-delay: 0.4s; }
-        .service-card:nth-child(5) { transition-delay: 0.5s; }
-        .service-card:nth-child(6) { transition-delay: 0.6s; }
-
-        .why-card:nth-child(1) { transition-delay: 0.1s; }
-        .why-card:nth-child(2) { transition-delay: 0.2s; }
-        .why-card:nth-child(3) { transition-delay: 0.3s; }
-        .why-card:nth-child(4) { transition-delay: 0.4s; }
-
-        .fleet-card:nth-child(1) { transition-delay: 0.1s; }
-        .fleet-card:nth-child(2) { transition-delay: 0.3s; }
-        .fleet-card:nth-child(3) { transition-delay: 0.5s; }
     </style>
 </head>
 <body>
@@ -1531,7 +1532,8 @@
     <!-- Navbar -->
     <nav class="navbar" id="navbar">
         <a href="#" class="nav-logo">
-            <img src="https://e.top4top.io/p_3820hzszz1.png" alt="زهرة ليموزين">
+            <img src="https://e.top4top.io/p_3820hzszz1.png" alt="زهرة ليموزين" class="logo-circle">
+            <span class="nav-logo-text">زهرة ليموزين</span>
         </a>
         <ul class="nav-links">
             <li><a href="#home">الرئيسية</a></li>
@@ -1550,7 +1552,7 @@
     <div class="mobile-menu-overlay" id="mobileOverlay"></div>
     <div class="mobile-menu" id="mobileMenu">
         <div class="mobile-menu-header">
-            <img src="https://e.top4top.io/p_3820hzszz1.png" alt="زهرة ليموزين">
+            <img src="https://e.top4top.io/p_3820hzszz1.png" alt="زهرة ليموزين" class="mobile-menu-logo">
             <button class="mobile-menu-close" id="menuClose">
                 <i class="fas fa-times"></i>
             </button>
@@ -1565,11 +1567,12 @@
         </ul>
     </div>
 
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section class="hero" id="home">
         <div class="hero-bg"></div>
         <div class="hero-overlay"></div>
         <div class="hero-content">
+            <img src="https://e.top4top.io/p_3820hzszz1.png" alt="زهرة ليموزين" class="hero-logo">
             <div class="hero-badge">
                 <i class="fas fa-star"></i>
                 الخدمة الأفخم والأرقى فى مصر
@@ -1606,7 +1609,7 @@
         </div>
     </section>
 
-    <!-- Services Section -->
+    <!-- Services -->
     <section class="section services-section" id="services">
         <div class="container">
             <div class="section-header fade-in">
@@ -1649,56 +1652,56 @@
         </div>
     </section>
 
-    <!-- Fleet Section -->
+    <!-- Fleet Section - Text Only -->
     <section class="section fleet-section" id="fleet">
         <div class="container">
             <div class="section-header fade-in">
                 <div class="section-subtitle">أسطول سياراتنا</div>
-                <h2 class="section-title">سيارات <span style="color: var(--gold)">فاخرة</span> لكل مناسبة</h2>
-                <p class="section-desc">نقدم مجموعة متنوعة من السيارات الفاخرة لتناسب جميع أذواقك واحتياجاتك</p>
+                <h2 class="section-title">أسطولنا <span style="color: var(--gold)">الفاخر</span></h2>
+                <p class="section-desc">يتميز أسطولنا بمجموعة متنوعة من السيارات الحديثة</p>
             </div>
-            <div class="fleet-grid">
-                <div class="fleet-card">
-                    <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?w=600&q=80" alt="مرسيدس S-Class">
-                    <div class="fleet-overlay">
-                        <h3>مرسيدس S-Class</h3>
-                        <p>الفئة الفاخرة</p>
-                        <div class="fleet-features">
-                            <span><i class="fas fa-circle"></i> جلد طبيعي</span>
-                            <span><i class="fas fa-circle"></i> WiFi</span>
-                            <span><i class="fas fa-circle"></i> مشروبات</span>
-                        </div>
-                    </div>
+            <div class="fleet-text-content">
+                <div class="fleet-main-text fade-in">
+                    <i class="fas fa-quote-right" style="font-size: 30px; color: var(--gold); opacity: 0.3; display: block; margin-bottom: 15px;"></i>
+                    يتميز أسطولنا بمجموعة متنوعة من <span class="highlight">السيارات الحديثة</span> التي تلبي جميع احتياجاتك ومتطلباتك. نحرص دائماً على تحديث أسطولنا بأحدث الموديلات من أرقى الماركات العالمية، لنضمن لك تجربة سفر تجمع بين <span class="highlight">الفخامة والراحة والأمان</span>. جميع سياراتنا مجهزة بأحدث وسائل الراحة والترفيه، ويتم صيانتها بشكل دوري لضمان أعلى مستويات <span class="highlight">الجودة والسلامة</span>.
                 </div>
-                <div class="fleet-card">
-                    <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=600&q=80" alt="BMW 7 Series">
-                    <div class="fleet-overlay">
-                        <h3>BMW 7 Series</h3>
-                        <p>فئة رجال الأعمال</p>
-                        <div class="fleet-features">
-                            <span><i class="fas fa-circle"></i> شاشات</span>
-                            <span><i class="fas fa-circle"></i> تكييف</span>
-                            <span><i class="fas fa-circle"></i> مساج</span>
-                        </div>
+                <div class="fleet-features-grid">
+                    <div class="fleet-feature-card">
+                        <div class="fleet-feature-icon"><i class="fas fa-gem"></i></div>
+                        <h3>سيارات فاخرة</h3>
+                        <p>أحدث موديلات السيارات الفاخرة من أرقى الماركات العالمية</p>
                     </div>
-                </div>
-                <div class="fleet-card">
-                    <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=600&q=80" alt="Cadillac Escalade">
-                    <div class="fleet-overlay">
-                        <h3>كاديلاك إسكاليد</h3>
-                        <p>SUV فاخرة</p>
-                        <div class="fleet-features">
-                            <span><i class="fas fa-circle"></i> 7 مقاعد</span>
-                            <span><i class="fas fa-circle"></i> رحبة</span>
-                            <span><i class="fas fa-circle"></i> أمان</span>
-                        </div>
+                    <div class="fleet-feature-card">
+                        <div class="fleet-feature-icon"><i class="fas fa-tools"></i></div>
+                        <h3>صيانة دورية</h3>
+                        <p>جميع السيارات تخضع لصيانة دورية شاملة لضمان أعلى معايير السلامة</p>
+                    </div>
+                    <div class="fleet-feature-card">
+                        <div class="fleet-feature-icon"><i class="fas fa-snowflake"></i></div>
+                        <h3>تكييف ممتاز</h3>
+                        <p>أنظمة تكييف حديثة لضمان راحتك في جميع الأحوال الجوية</p>
+                    </div>
+                    <div class="fleet-feature-card">
+                        <div class="fleet-feature-icon"><i class="fas fa-wifi"></i></div>
+                        <h3>إنترنت مجاني</h3>
+                        <p>خدمة WiFi مجانية داخل جميع سياراتنا لتبقى متصلاً أثناء رحلتك</p>
+                    </div>
+                    <div class="fleet-feature-card">
+                        <div class="fleet-feature-icon"><i class="fas fa-couch"></i></div>
+                        <h3>مقاعد مريحة</h3>
+                        <p>مقاعد جلد فاخرة مع إمكانية التحكم الكهربائي لأقصى درجات الراحة</p>
+                    </div>
+                    <div class="fleet-feature-card">
+                        <div class="fleet-feature-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>أنظمة أمان</h3>
+                        <p>مزودة بأحدث أنظمة الأمان والسلامة لحمايتك طوال الرحلة</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Why Us Section -->
+    <!-- Why Us -->
     <section class="section why-section" id="why">
         <div class="container">
             <div class="section-header fade-in">
@@ -1735,7 +1738,7 @@
         </div>
     </section>
 
-    <!-- Counter Section -->
+    <!-- Counter -->
     <section class="counter-section" id="counter">
         <div class="container">
             <div class="counter-grid">
@@ -1789,7 +1792,7 @@
         </div>
     </section>
 
-    <!-- Booking Section -->
+    <!-- Booking -->
     <section class="section booking-section" id="booking">
         <div class="container">
             <div class="section-header fade-in">
@@ -1892,7 +1895,7 @@
                             <label><i class="fas fa-car"></i> نوع السيارة المفضل</label>
                             <select class="form-control" id="carType">
                                 <option value="">اختر نوع السيارة (اختياري)</option>
-                                <option value="سيدان فاخرة">سيدان فاخرة (مرسيدس - BMW)</option>
+                                <option value="سيدان فاخرة">سيدان فاخرة</option>
                                 <option value="SUV فاخرة">SUV فاخرة</option>
                                 <option value="ليموزين طويلة">ليموزين طويلة</option>
                                 <option value="فان VIP">فان VIP</option>
@@ -1923,7 +1926,7 @@
             <div class="container">
                 <div class="footer-grid">
                     <div class="footer-about">
-                        <img src="https://e.top4top.io/p_3820hzszz1.png" alt="زهرة ليموزين">
+                        <img src="https://e.top4top.io/p_3820hzszz1.png" alt="زهرة ليموزين" class="footer-about-logo">
                         <p>زهرة ليموزين - شريكك الموثوق لخدمات النقل الفاخر في مصر. نقدم تجربة سفر استثنائية تجمع بين الأناقة والراحة والأمان منذ أكثر من 10 سنوات.</p>
                         <div class="footer-social">
                             <a href="https://web.facebook.com/profile.php?id=61590752199470" target="_blank"><i class="fab fa-facebook-f"></i></a>
@@ -1981,30 +1984,26 @@
         </div>
     </footer>
 
-    <!-- WhatsApp Float -->
+    <!-- Float Buttons -->
     <a href="https://wa.me/201277873291" target="_blank" class="whatsapp-float">
         <i class="fab fa-whatsapp"></i>
     </a>
-
-    <!-- Phone Float -->
     <a href="tel:01067315177" class="phone-float">
         <i class="fas fa-phone-alt"></i>
     </a>
-
-    <!-- Back to Top -->
     <button class="back-to-top" id="backToTop">
         <i class="fas fa-chevron-up"></i>
     </button>
 
     <script>
-        // ===== LOADER =====
+        // Loader
         window.addEventListener('load', () => {
             setTimeout(() => {
                 document.getElementById('loader').classList.add('hidden');
             }, 2000);
         });
 
-        // ===== PARTICLES =====
+        // Particles
         function createParticles() {
             const container = document.getElementById('particles');
             for (let i = 0; i < 50; i++) {
@@ -2020,17 +2019,13 @@
         }
         createParticles();
 
-        // ===== NAVBAR SCROLL =====
+        // Navbar Scroll
         const navbar = document.getElementById('navbar');
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 80) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
+            navbar.classList.toggle('scrolled', window.scrollY > 80);
         });
 
-        // ===== MOBILE MENU =====
+        // Mobile Menu
         const menuToggle = document.getElementById('menuToggle');
         const mobileMenu = document.getElementById('mobileMenu');
         const mobileOverlay = document.getElementById('mobileOverlay');
@@ -2050,31 +2045,22 @@
 
         menuClose.addEventListener('click', closeMobileMenu);
         mobileOverlay.addEventListener('click', closeMobileMenu);
-
-        // Close menu on link click
         document.querySelectorAll('.mobile-menu .nav-links a').forEach(link => {
             link.addEventListener('click', closeMobileMenu);
         });
 
-        // ===== SCROLL ANIMATIONS =====
-        const observerOptions = {
-            threshold: 0.15,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
+        // Scroll Animations
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
+                if (entry.isIntersecting) entry.target.classList.add('visible');
             });
-        }, observerOptions);
+        }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
 
-        document.querySelectorAll('.fade-in, .service-card, .fleet-card, .why-card, .booking-info, .booking-form-wrapper').forEach(el => {
+        document.querySelectorAll('.fade-in, .service-card, .fleet-feature-card, .why-card, .booking-info, .booking-form-wrapper').forEach(el => {
             observer.observe(el);
         });
 
-        // ===== COUNTER ANIMATION =====
+        // Counter Animation
         function animateCounter(el) {
             const target = parseInt(el.getAttribute('data-target'));
             const increment = target / 100;
@@ -2093,8 +2079,7 @@
         const counterObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    const counters = entry.target.querySelectorAll('.counter-value, .stat-number');
-                    counters.forEach(counter => {
+                    entry.target.querySelectorAll('.counter-value, .stat-number').forEach(counter => {
                         if (!counter.classList.contains('counted')) {
                             counter.classList.add('counted');
                             animateCounter(counter);
@@ -2108,42 +2093,29 @@
             counterObserver.observe(el);
         });
 
-        // ===== TESTIMONIALS SLIDER =====
+        // Testimonials Slider
         const testimonials = [
             {
                 text: "تجربة رائعة جداً! السيارة كانت نظيفة وفاخرة والسائق محترف للغاية. وصلت إلى المطار في الموعد المحدد بالضبط. أنصح الجميع بخدمات زهرة ليموزين.",
-                name: "أحمد محمود",
-                role: "رجل أعمال",
-                avatar: "أ",
-                stars: 5
+                name: "أحمد محمود", role: "رجل أعمال", avatar: "أ", stars: 5
             },
             {
                 text: "حجزت ليموزين لحفل زفافي وكانت الخدمة مذهلة! السيارة كانت مزينة بشكل جميل والسائق كان لطيفاً جداً. شكراً زهرة ليموزين على جعل يومي مميزاً.",
-                name: "سارة عبدالله",
-                role: "عروس سعيدة",
-                avatar: "س",
-                stars: 5
+                name: "سارة عبدالله", role: "عروس سعيدة", avatar: "س", stars: 5
             },
             {
                 text: "أستخدم خدمات زهرة ليموزين بشكل دوري لتنقلاتي بين القاهرة والإسكندرية. الخدمة ممتازة والأسعار معقولة جداً مقارنة بالجودة المقدمة.",
-                name: "محمد حسن",
-                role: "مدير تسويق",
-                avatar: "م",
-                stars: 5
+                name: "محمد حسن", role: "مدير تسويق", avatar: "م", stars: 5
             },
             {
                 text: "خدمة استقبال المطار كانت احترافية بامتياز. السائق كان في الانتظار قبل وصولي وساعدني في حمل الأمتعة. تجربة خمس نجوم بكل المقاييس!",
-                name: "فاطمة الزهراء",
-                role: "طبيبة",
-                avatar: "ف",
-                stars: 5
+                name: "فاطمة الزهراء", role: "طبيبة", avatar: "ف", stars: 5
             }
         ];
 
         let currentSlide = 0;
         const dotsContainer = document.getElementById('sliderDots');
 
-        // Create dots
         testimonials.forEach((_, i) => {
             const dot = document.createElement('button');
             dot.classList.add('slider-dot');
@@ -2163,13 +2135,10 @@
                 document.getElementById('testimonialName').textContent = t.name;
                 document.getElementById('testimonialRole').textContent = t.role;
                 document.getElementById('testimonialAvatar').textContent = t.avatar;
-
-                const starsHtml = Array(t.stars).fill('<i class="fas fa-star"></i>').join('');
-                document.getElementById('testimonialStars').innerHTML = starsHtml;
+                document.getElementById('testimonialStars').innerHTML = Array(t.stars).fill('<i class="fas fa-star"></i>').join('');
 
                 card.style.opacity = '1';
                 card.style.transform = 'translateY(0)';
-
                 document.querySelectorAll('.slider-dot').forEach((dot, i) => {
                     dot.classList.toggle('active', i === index);
                 });
@@ -2183,16 +2152,13 @@
             updateTestimonial(index);
         }
 
-        // Init first testimonial
         updateTestimonial(0);
-
-        // Auto slide
         setInterval(() => {
             currentSlide = (currentSlide + 1) % testimonials.length;
             updateTestimonial(currentSlide);
         }, 5000);
 
-        // ===== BOOKING FORM → WHATSAPP =====
+        // Booking Form → WhatsApp
         document.getElementById('bookingForm').addEventListener('submit', function(e) {
             e.preventDefault();
 
@@ -2218,76 +2184,52 @@
             if (notes) message += `📝 *ملاحظات:* ${notes}\n`;
             message += `\n✨ _تم الإرسال من موقع زهرة ليموزين_`;
 
-            const encodedMessage = encodeURIComponent(message);
-            const whatsappURL = `https://wa.me/201277873291?text=${encodedMessage}`;
-
-            window.open(whatsappURL, '_blank');
+            window.open(`https://wa.me/201277873291?text=${encodeURIComponent(message)}`, '_blank');
         });
 
-        // ===== BACK TO TOP =====
+        // Back to Top
         const backToTop = document.getElementById('backToTop');
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 500) {
-                backToTop.classList.add('visible');
-            } else {
-                backToTop.classList.remove('visible');
-            }
+            backToTop.classList.toggle('visible', window.scrollY > 500);
         });
-
         backToTop.addEventListener('click', () => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
-        // ===== SMOOTH SCROLL FOR ALL ANCHOR LINKS =====
+        // Smooth Scroll
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
-                    const offset = 80;
-                    const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
-                    window.scrollTo({ top, behavior: 'smooth' });
+                    window.scrollTo({
+                        top: target.getBoundingClientRect().top + window.pageYOffset - 80,
+                        behavior: 'smooth'
+                    });
                 }
             });
         });
 
-        // ===== TYPING EFFECT FOR HERO (subtle) =====
-        const heroTitle = document.querySelector('.hero h1');
-        if (heroTitle) {
-            heroTitle.classList.add('glow');
-        }
-
-        // ===== SET MIN DATE FOR BOOKING =====
-        const dateInput = document.getElementById('tripDate');
-        if (dateInput) {
-            const today = new Date().toISOString().split('T')[0];
-            dateInput.setAttribute('min', today);
-        }
-
-        // ===== TILT EFFECT ON SERVICE CARDS =====
+        // Tilt Effect on Service Cards
         document.querySelectorAll('.service-card').forEach(card => {
             card.addEventListener('mousemove', (e) => {
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left;
                 const y = e.clientY - rect.top;
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                const rotateX = (y - centerY) / 15;
-                const rotateY = (centerX - x) / 15;
+                const rotateX = (y - rect.height / 2) / 15;
+                const rotateY = (rect.width / 2 - x) / 15;
                 card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
             });
-
             card.addEventListener('mouseleave', () => {
                 card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
             });
         });
 
-        // ===== CURSOR GLOW EFFECT =====
+        // Cursor Glow
         const cursorGlow = document.createElement('div');
         cursorGlow.style.cssText = `
             position: fixed;
-            width: 300px;
-            height: 300px;
+            width: 300px; height: 300px;
             border-radius: 50%;
             background: radial-gradient(circle, rgba(212, 175, 55, 0.06) 0%, transparent 70%);
             pointer-events: none;
@@ -2296,11 +2238,18 @@
             transition: transform 0.1s;
         `;
         document.body.appendChild(cursorGlow);
-
         document.addEventListener('mousemove', (e) => {
             cursorGlow.style.left = e.clientX + 'px';
             cursorGlow.style.top = e.clientY + 'px';
         });
+
+        // Set min date
+        const dateInput = document.getElementById('tripDate');
+        if (dateInput) dateInput.setAttribute('min', new Date().toISOString().split('T')[0]);
+
+        // Hero glow
+        const heroTitle = document.querySelector('.hero h1');
+        if (heroTitle) heroTitle.classList.add('glow');
     </script>
 </body>
 </html>
